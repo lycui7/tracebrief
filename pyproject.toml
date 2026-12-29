@@ -1,0 +1,28 @@
+[project]
+name = "tracebrief"
+version = "0.1.0"
+description = "Turn a webhook delivery trace into a cited incident brief."
+requires-python = ">=3.11,<3.15"
+dependencies = [
+    "httpx>=0.28,<1",
+    "langgraph>=1.1,<2",
+    "mcp>=1.27,<2",
+    "pydantic>=2.12,<3",
+]
+
+[project.scripts]
+tracebrief = "tracebrief.cli:main"
+tracebrief-mcp = "tracebrief.server:main"
+
+[dependency-groups]
+dev = ["pytest>=9,<10", "ruff>=0.14,<1"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 96
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
